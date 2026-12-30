@@ -3,376 +3,653 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRT HOLIDAY TUNER｜節氣點陣放映室</title>
-  <!-- 引入繁體中文與西文復古點陣像素字體 -->
+  <title>CRT HOLIDAY TUNER｜節日調頻放映室</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    /* =========================================
-       1. 復古黑白點陣視覺系統 (CSS Variables)
-       ========================================= */
     :root {
-      --bg-dark: #141416;
-      --bg-card: #1d1d21;
-      --bg-elevated: #26262c;
-      --text-main: #f4f4f0;
-      --text-muted: #a6a69e;
-      --accent-white: #ffffff;
-      --accent-blue: #1e40af;       /* 修正後的深藍強調色 */
-      --accent-blue-light: #3b82f6;
-      --accent-red: #ef4444;
-      --border-pixel: #f4f4f0;
-      --border-subtle: rgba(244, 244, 240, 0.22);
-      --font-pixel: 'DotGothic16', 'Silkscreen', monospace, sans-serif;
-      --font-en-pixel: 'Silkscreen', 'DotGothic16', monospace;
+      --bg-dark: #141417;
+      --bg-panel: #1e1e24;
+      --bg-screen: #0d0e11;
+      --text-main: #ffffff;
+      --text-muted: #b8b8c2;
+      --accent-blue: #2563eb;
+      --border-light: #ffffff;
+      --border-dim: #454552;
+      --font-pixel: 'Silkscreen', 'DotGothic16', monospace;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: var(--font-pixel);
-      line-height: 1.75; /* 加寬點陣字預設行高，避免上下字元貼合 */
-      letter-spacing: 0.04em;
+      line-height: 1.65;
       overflow-x: hidden;
-      -webkit-font-smoothing: none;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* 頂部黑白像素棋盤格邊框 */
-    .pixel-checkerboard {
-      height: 14px;
+    .pixel-checker {
+      height: 16px;
       width: 100%;
-      background-image: 
-        linear-gradient(45deg, #f4f4f0 25%, transparent 25%), 
-        linear-gradient(-45deg, #f4f4f0 25%, transparent 25%), 
-        linear-gradient(45deg, transparent 75%, #f4f4f0 75%), 
-        linear-gradient(-45deg, transparent 75%, #f4f4f0 75%);
-      background-size: 14px 14px;
-      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
-      border-bottom: 2px solid var(--border-pixel);
+      background-image:
+        linear-gradient(45deg, #fff 25%, transparent 25%),
+        linear-gradient(-45deg, #fff 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #fff 75%),
+        linear-gradient(-45deg, transparent 75%, #fff 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      border-bottom: 2px solid #fff;
     }
-
-    /* =========================================
-       2. 固定導覽列 (Fixed Navbar)
-       ========================================= */
     header {
       position: sticky;
       top: 0;
-      width: 100%;
-      background: rgba(20, 20, 22, 0.95);
-      border-bottom: 2px solid var(--border-pixel);
-      z-index: 1000;
+      background: #141417;
+      border-bottom: 2px solid var(--border-light);
+      z-index: 900;
     }
-
-    .nav-container {
-      max-width: 1180px;
+    .nav-wrap {
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
-
-    .logo {
-      font-family: var(--font-en-pixel);
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      background: var(--accent-white);
-      color: var(--bg-dark);
-      padding: 0.25rem 0.65rem;
-      line-height: 1.4;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      padding: 0.25rem 0.5rem;
-      line-height: 1.5;
-      transition: 0.2s;
-    }
-
-    .nav-links a:hover {
-      background: var(--accent-white);
-      color: var(--bg-dark);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: var(--bg-dark);
-      border: 2px solid var(--border-pixel);
-      color: var(--text-main);
-      padding: 0.35rem 0.65rem;
-      font-family: var(--font-pixel);
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    /* =========================================
-       3. 區塊 1：滿版點陣化 CRT 電視主視覺
-       ========================================= */
-    .tv-hero-wrapper {
+    .brand { font-size: 1.05rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .nav-menu { display: flex; gap: 1rem; list-style: none; flex-wrap: wrap; }
+    .nav-menu a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; }
+    .nav-menu a:hover { color: #fff; text-decoration: underline; }
+    .tv-hero {
       width: 100%;
-      padding: 1.5rem 1rem 2.5rem;
-      background: #0d0d0f;
-      border-bottom: 2px solid var(--border-pixel);
+      padding: 2rem 1rem 2.5rem;
+      border-bottom: 2px solid var(--border-light);
+      background-image: radial-gradient(#353540 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
     }
-
-    /* 滿版點陣化電視外殼 (Dithered Halftone Bezel) */
-    .crt-tv-casing {
-      max-width: 1240px;
+    .tv-casing {
+      max-width: 1040px;
       margin: 0 auto;
-      background-color: #232327;
-      background-image: radial-gradient(#42424a 1.5px, transparent 1.5px), radial-gradient(#161618 1.5px, #232327 1.5px);
-      background-size: 6px 6px;
-      background-position: 0 0, 3px 3px;
-      border: 4px solid var(--border-pixel);
-      box-shadow: 8px 8px 0px #000000;
-      padding: clamp(1rem, 3vw, 2.2rem);
-      position: relative;
+      background: #23232a;
+      border: 4px solid #fff;
+      box-shadow: 8px 8px 0px #000;
+      padding: 1.1rem;
     }
-
-    /* 電視螢幕內框（含動態雜訊與掃描線） */
-    .crt-screen {
+    .tv-screen {
       position: relative;
-      background: #101013;
-      border: 4px solid #050505;
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.95), 0 0 0 2px #52525b;
-      padding: clamp(2rem, 5vw, 4.2rem) clamp(1.2rem, 4vw, 3rem);
+      background: var(--bg-screen);
+      border: 3px solid #fff;
+      padding: 2.5rem 1.25rem;
       text-align: center;
       overflow: hidden;
-      min-height: 360px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
     }
-
-    /* 動態雪花雜訊層 (CRT Static Noise Animation) */
-    .crt-noise {
-      position: absolute;
-      inset: -50%;
-      width: 200%;
-      height: 200%;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
-      animation: staticNoise 0.25s steps(4) infinite;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* 橫向掃描線層 (Scanlines) */
-    .crt-scanlines {
+    .tv-screen::before {
+      content: "";
       position: absolute;
       inset: 0;
       background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0px,
-        rgba(255, 255, 255, 0) 2px,
-        rgba(0, 0, 0, 0.45) 3px,
-        rgba(0, 0, 0, 0.45) 4px
+        0deg,
+        rgba(255, 255, 255, 0.05) 0px,
+        rgba(255, 255, 255, 0.05) 1px,
+        transparent 1px,
+        transparent 3px
       );
       pointer-events: none;
       z-index: 2;
     }
-
+    .tv-noise {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      background-image: radial-gradient(rgba(255,255,255,0.18) 1px, transparent 0);
+      background-size: 4px 4px;
+      animation: staticNoise 0.25s steps(3) infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
     @keyframes staticNoise {
-      0%   { transform: translate(0, 0); }
-      25%  { transform: translate(-4%, 3%); }
-      50%  { transform: translate(3%, -4%); }
-      75%  { transform: translate(-2%, -2%); }
-      100% { transform: translate(4%, 2%); }
+      0% { transform: translate(0, 0); }
+      33% { transform: translate(-2%, 3%); }
+      66% { transform: translate(3%, -2%); }
+      100% { transform: translate(-1%, -3%); }
     }
-
-    /* 電視螢幕內文字內容 (置於雜訊上方確保清晰度) */
-    .crt-screen-content {
-      position: relative;
-      z-index: 3;
-      max-width: 760px;
-    }
-
-    .tv-channel-tag {
+    .tv-content { position: relative; z-index: 3; max-width: 760px; margin: 0 auto; }
+    .tv-channel {
       display: inline-block;
-      font-family: var(--font-en-pixel);
-      font-size: 0.85rem;
-      background: var(--accent-white);
-      color: #000;
-      padding: 0.25rem 0.75rem;
-      margin-bottom: 1.25rem;
-      line-height: 1.5;
-    }
-
-    .crt-screen h1 {
-      font-size: clamp(1.6rem, 4vw, 2.8rem);
-      line-height: 1.45;
+      background: var(--accent-blue);
+      color: #fff;
+      padding: 0.4rem 0.85rem;
+      line-height: 1.65;
+      font-size: 0.82rem;
+      border: 2px solid #fff;
       margin-bottom: 1.1rem;
-      color: var(--accent-white);
-      text-shadow: 3px 3px 0px #000, -1px -1px 0px rgba(255,255,255,0.25);
     }
-
-    .crt-screen p {
-      font-size: clamp(0.92rem, 2vw, 1.08rem);
-      color: #d4d4d0;
-      line-height: 1.8;
-      margin-bottom: 1.5rem;
-      background: rgba(16, 16, 19, 0.78);
-      padding: 0.75rem 1rem;
-      border: 1px dashed rgba(255, 255, 255, 0.3);
+    .tv-content h1 {
+      font-size: clamp(1.5rem, 4vw, 2.6rem);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 0px #000;
     }
-
-    /* 電視機下方實體旋鈕與點陣散熱孔裝飾列 */
+    .tv-content p {
+      color: #d8d8e0;
+      font-size: clamp(0.9rem, 2vw, 1.02rem);
+      line-height: 1.75;
+    }
     .tv-controls-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 2px solid #3f3f46;
-      font-family: var(--font-en-pixel);
-      font-size: 0.78rem;
-      color: #a1a1aa;
-    }
-
-    .tv-dials {
-      display: flex;
-      gap: 0.65rem;
-      align-items: center;
-    }
-
-    .tv-dial {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #18181b;
-      border: 2px solid var(--border-pixel);
-      position: relative;
-    }
-
-    .tv-dial::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 50%;
-      width: 2px;
-      height: 8px;
-      background: var(--border-pixel);
-      transform: translateX(-50%);
-    }
-
-    /* =========================================
-       通用區塊設定
-       ========================================= */
-    section {
-      padding: 4.5rem 1.25rem;
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      margin-bottom: 2.5rem;
-      border-left: 4px solid var(--border-pixel);
-      padding-left: 1rem;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.35rem, 3vw, 1.85rem);
-      line-height: 1.5;
-      margin-bottom: 0.4rem;
-    }
-
-    .section-header p {
+      padding-top: 0.85rem;
+      border-top: 2px dashed var(--border-dim);
+      font-size: 0.8rem;
       color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.75;
+      flex-wrap: wrap;
+      gap: 0.6rem;
     }
-
-    /* =========================================
-       4. 區塊 2：策展理念 (Theme Concept)
-       ========================================= */
-    .concept-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .concept-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border-subtle);
-      padding: 1.5rem;
-    }
-
-    .concept-card h3 {
-      font-size: 1.1rem;
-      line-height: 1.6;
-      margin-bottom: 0.65rem;
-      color: var(--accent-white);
-    }
-
-    .concept-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.8;
-    }
-
-    /* =========================================
-       5. 區塊 3：兩段式互動片單推薦器 (核心互動)
-       ========================================= */
-    .tuner-panel {
-      background: var(--bg-card);
-      border: 2px solid var(--border-pixel);
-      padding: 1.5rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 6px 6px 0px #000;
-    }
-
-    .step-block {
+    .tv-dials { display: flex; gap: 0.5rem; align-items: center; }
+    .dial { width: 20px; height: 20px; border: 2px solid #fff; border-radius: 50%; background: #141417; }
+    .power-led { width: 12px; height: 12px; background: #22c55e; border: 2px solid #fff; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 3rem 1.25rem; }
+    .section-box { border-bottom: 2px solid var(--border-dim); }
+    .sec-title { font-size: 1.45rem; line-height: 1.55; margin-bottom: 0.5rem; }
+    .sec-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.75rem; line-height: 1.7; }
+    .step-panel {
+      background: var(--bg-panel);
+      border: 2px solid #fff;
+      padding: 1.35rem;
       margin-bottom: 1.5rem;
     }
-
-    .step-block:last-child {
-      margin-bottom: 0;
-    }
-
     .step-label {
       display: inline-block;
-      font-family: var(--font-en-pixel);
-      font-size: 0.82rem;
-      background: var(--accent-white);
-      color: #000;
-      padding: 0.2rem 0.6rem;
-      margin-bottom: 0.75rem;
-      line-height: 1.5;
+      background: var(--accent-blue);
+      color: #fff;
+      padding: 0.4rem 0.85rem;
+      line-height: 1.65;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      border: 1px solid #fff;
+      word-break: break-word;
     }
-
-    /* 左右方向鍵切換節日列 */
-    .holiday-selector-row {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
-
+    .holiday-switcher { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .arrow-btn {
-      background: var(--bg-dark);
-      color: var(--accent-white);
-      border: 2px solid var(--border-pixel);
+      background: #141417;
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1.55;
+    }
+    .arrow-btn:hover { background: #fff; color: #141417; }
+    .pill-btn {
+      background: #141417;
+      color: #fff;
+      border: 2px solid var(--border-dim);
+      padding: 0.45rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      cursor: pointer;
+      word-break: break-word;
+    }
+    .pill-btn.active {
+      background: var(--accent-blue);
+      border-color: #fff;
+      color: #fff;
+      box-shadow: 3px 3px 0 #000;
+    }
+    .era-header {
+      background: var(--accent-blue);
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 0.65rem 1rem;
+      line-height: 1.65;
+      font-size: 1rem;
+      margin: 1.75rem 0 1.15rem;
+      word-break: break-word;
+    }
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .movie-card {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-dim);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .movie-card:hover { border-color: #fff; }
+    .card-meta-tag {
+      display: inline-block;
+      background: #2b2b34;
+      color: #e4e4ec;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      margin-bottom: 0.65rem;
+      border: 1px solid var(--border-dim);
+    }
+    .card-title { font-size: 1.18rem; line-height: 1.55; color: #fff; margin-bottom: 0.4rem; word-break: break-word; }
+    .card-sub { color: var(--text-muted); font-size: 0.86rem; line-height: 1.65; }
+    .read-more-btn {
+      width: 100%;
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 0.6rem 1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      cursor: pointer;
+    }
+    .read-more-btn:hover { background: var(--accent-blue); }
+    .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
+    .concept-box { background: var(--bg-panel); border: 2px solid var(--border-dim); padding: 1.35rem; }
+    .concept-box h3 { color: #fff; margin-bottom: 0.6rem; font-size: 1.02rem; line-height: 1.6; }
+    .concept-box p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+    .acc-item { border: 2px solid var(--border-dim); background: var(--bg-panel); margin-bottom: 0.85rem; }
+    .acc-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      padding: 1rem 1.15rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .acc-body { display: none; padding: 0 1.15rem 1.1rem; color: var(--text-muted); font-size: 0.88rem; line-height: 1.75; }
+    .acc-item.open .acc-body { display: block; }
+    .form-box { background: var(--bg-panel); border: 2px solid #fff; padding: 1.5rem; max-width: 680px; }
+    .form-row { margin-bottom: 1.1rem; }
+    .form-row label { display: block; margin-bottom: 0.45rem; font-size: 0.88rem; line-height: 1.65; }
+    .form-row input, .form-row textarea {
+      width: 100%;
+      background: #141417;
+      border: 2px solid var(--border-dim);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding: 0.7rem;
+    }
+    .err-text { color: #f87171; font-size: 0.82rem; margin-top: 0.35rem; display: none; line-height: 1.6; }
+    .ok-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem;
+      background: var(--accent-blue);
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .detail-page-overlay {
+      position: fixed;
+      inset: 0;
+      background: #141417;
+      z-index: 2000;
+      display: none;
+      overflow-y: auto;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+    .detail-page-overlay.active { display: block; }
+    .detail-container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-panel);
+      border: 3px solid #fff;
+      box-shadow: 8px 8px 0 #000;
+      padding: 1.5rem 1.25rem;
+    }
+    .back-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed var(--border-dim);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .back-btn {
+      background: var(--accent-blue);
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 0.55rem 1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      cursor: pointer;
+    }
+    .detail-title { font-size: clamp(1.35rem, 3.5vw, 1.95rem); line-height: 1.5; margin-bottom: 0.6rem; }
+    .detail-meta { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.35rem; }
+    .detail-block { background: #141417; border: 2px solid var(--border-dim); padding: 1.15rem; margin-bottom: 1.15rem; }
+    .detail-block-head {
+      display: inline-block;
+      background: var(--accent-blue);
+      color: #fff;
+      padding: 0.35rem 0.75rem;
+      line-height: 1.65;
+      font-size: 0.86rem;
+      margin-bottom: 0.7rem;
+      border: 1px solid #fff;
+    }
+    .detail-block p { font-size: 0.94rem; line-height: 1.85; color: #f0f0f5; }
+    footer { padding: 2.25rem 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="pixel-checker"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#tuner" class="brand">CRT HOLIDAY TUNER</a>
+      <ul class="nav-menu">
+        <li><a href="#tuner">調頻選片</a></li>
+        <li><a href="#concept">策展概念</a></li>
+        <li><a href="#guide">觀影指南</a></li>
+        <li><a href="#wish">片單投稿</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="tv-hero">
+    <div class="tv-casing">
+      <div class="tv-screen">
+        <div class="tv-noise"></div>
+        <div class="tv-content">
+          <div class="tv-channel">CH-04 // SEASONAL CINEMA ARCHIVE</div>
+          <h1>為每個節日調頻，定格專屬銀幕記憶</h1>
+          <p>轉動復古頻道，先鎖定你正在度過的節日，再挑選此刻想看的電影類型。從 2010 年前經典到當代新作，一次篩選出最契合當下空氣的必看片單。</p>
+        </div>
+      </div>
+      <div class="tv-controls-bar">
+        <span>SIGNAL: ANALOG DITHER MODE // 100% READY</span>
+        <div class="tv-dials">
+          <span>PWR</span>
+          <div class="power-led"></div>
+          <div class="dial"></div>
+          <div class="dial"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tuner" class="container section-box">
+    <h2 class="sec-title">互動節日選片機</h2>
+    <p class="sec-sub">依照兩步驟鎖定片單，點擊「閱讀更多」可開啟獨立完整電影介紹頁面。</p>
+
+    <div class="step-panel">
+      <div class="step-label">STEP 01 // 選擇節日（可按左右鍵切換）</div>
+      <div class="holiday-switcher">
+        <button class="arrow-btn" id="prevHoliday" aria-label="上一個節日">&lt;</button>
+        <div id="holidayButtons" style="display:flex; gap:0.6rem; flex-wrap:wrap;"></div>
+        <button class="arrow-btn" id="nextHoliday" aria-label="下一個節日">&gt;</button>
+      </div>
+    </div>
+
+    <div class="step-panel">
+      <div class="step-label">STEP 02 // 選擇電影類型</div>
+      <div id="genreButtons" style="display:flex; gap:0.6rem; flex-wrap:wrap;"></div>
+    </div>
+
+    <div id="movieResults"></div>
+  </section>
+
+  <section id="concept" class="container section-box">
+    <h2 class="sec-title">策展概念與選片邏輯</h2>
+    <p class="sec-sub">用類比電視的純粹黑白質感，替每個特別的日子建立有溫度的觀影清單。</p>
+    <div class="concept-grid">
+      <div class="concept-box">
+        <h3>01. 節日氛圍對頻</h3>
+        <p>不同節日有不同的社交與情感節奏，我們針對獨處、約會與家庭聚會挑選最適配的敘事張力。</p>
+      </div>
+      <div class="concept-box">
+        <h3>02. 跨世代片單對照</h3>
+        <p>明確區分「2010 年前經典」與「2010 年後新作」，讓影迷同時重溫時代記憶與現代敘事視角。</p>
+      </div>
+      <div class="concept-box">
+        <h3>03. 先精簡、後深度</h3>
+        <p>片單列表只保留核心年份與類型資訊避免資訊過載，點擊「閱讀更多」才進入專屬解析視圖。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" class="container section-box">
+    <h2 class="sec-title">節日觀影小指南</h2>
+    <p class="sec-sub">點擊下方項目展開各節日的觀影儀式建議。</p>
+    <div class="acc-item">
+      <button class="acc-btn"><span>Q1. 聖誕節與跨年適合怎麼安排片單馬拉松？</span><span>[+]</span></button>
+      <div class="acc-body">建議先從輕鬆群像喜劇（如《戀愛沒有假期》）暖場，深夜時段再進入情感後勁較強的經典作品（如《俘虜》），搭配熱紅酒或肉桂捲更有過節氣氛。</div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn"><span>Q2. 萬聖夜派對如何挑選不冷場的電影？</span><span>[+]</span></button>
+      <div class="acc-body">多人聚會建議挑選節奏明快、帶有猜謎或黑色幽默元素的懸疑片（如《鋒迴路轉》），中場可暫停讓大家互相猜測真兇。</div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn"><span>Q3. 農曆新年與家人同看電影有哪些選片原則？</span><span>[+]</span></button>
+      <div class="acc-body">優先挑選以家庭餐桌、親情和解為核心且節奏流暢的作品，並記得開啟繁體中文字幕方便長輩閱讀。</div>
+    </div>
+  </section>
+
+  <section id="wish" class="container section-box">
+    <h2 class="sec-title">影迷片單投稿箱</h2>
+    <p class="sec-sub">有私藏的過節神片想推薦？填寫下方表單告訴我們。</p>
+    <form class="form-box" id="wishForm" novalidate>
+      <div class="form-row">
+        <label for="fName">你的暱稱 *</label>
+        <input type="text" id="fName" placeholder="例如：深夜放映員">
+        <div class="err-text" id="eName">請輸入暱稱</div>
+      </div>
+      <div class="form-row">
+        <label for="fEmail">聯絡信箱 *</label>
+        <input type="email" id="fEmail" placeholder="name@example.com">
+        <div class="err-text" id="eEmail">請輸入正確的 Email 格式</div>
+      </div>
+      <div class="form-row">
+        <label for="fMsg">推薦節日與電影名稱 *</label>
+        <textarea id="fMsg" rows="3" placeholder="例如：聖誕節推薦《戀愛沒有假期》，因為..."></textarea>
+        <div class="err-text" id="eMsg">請輸入至少 5 個字元的推薦內容</div>
+      </div>
+      <button type="submit" class="back-btn" style="width:100%;">送出片單推薦</button>
+      <div class="ok-box" id="okBox">已收到你的片單推薦！感謝你為節日放映室提供靈感。</div>
+    </form>
+  </section>
+
+  <footer>
+    <p><strong>CRT HOLIDAY TUNER｜節日調頻放映室</strong></p>
+    <p>素材聲明：本網站之半調點陣電視框架、雜訊動畫與版面設計皆為 AI 輔助與純 HTML/CSS 原創製作，未使用未經授權之商業海報圖檔。</p>
+    <p>&copy; 2026 CRT Holiday Tuner. All Rights Reserved.</p>
+  </footer>
+
+  <div class="detail-page-overlay" id="detailOverlay">
+    <div class="detail-container">
+      <div class="back-bar">
+        <button class="back-btn" id="closeDetailBtn">&larr; 返回片單列表</button>
+        <span class="card-meta-tag" id="dTag" style="margin:0;"></span>
+      </div>
+      <h2 class="detail-title" id="dTitle"></h2>
+      <div class="detail-meta" id="dMeta"></div>
+      <div class="detail-block">
+        <div class="detail-block-head">為什麼適合此節日？</div>
+        <p id="dWhy"></p>
+      </div>
+      <div class="detail-block">
+        <div class="detail-block-head">電影簡短介紹</div>
+        <p id="dPlot"></p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const movies = [
+      { id: 1, holiday: "聖誕節", genre: "喜劇", year: 2006, era: "before", title: "戀愛沒有假期", info: "2006 ｜ 美國 ｜ 138 分鐘 ｜ 浪漫喜劇", why: "兩位在感情受挫的女性於聖誕假期透過換屋網站交換居住地，在倫敦雪景與洛杉磯陽光中各自找回愛與勇氣，充滿濃厚的聖誕奇蹟感。", plot: "英國專欄作家艾莉絲與美國預告片剪輯師亞曼達在聖誕節前夕決定暫時逃離傷心地，彼此交換房子住兩週，卻意外在異鄉遇見生命中的新對象。" },
+      { id: 2, holiday: "聖誕節", genre: "劇情", year: 1983, era: "before", title: "俘虜", info: "1983 ｜ 英國／日本 ｜ 123 分鐘 ｜ 戰爭劇情", why: "片名原文為《Merry Christmas, Mr. Lawrence》，在戰俘營的殘酷聖誕夜裡探討文化衝突、寬恕與人性尊嚴，是極具深度的非典型聖誕經典。", plot: "1942 年爪哇日軍戰俘營中，精通日語的英軍中校勞倫斯試圖在嚴酷的世野井大尉與桀驁不馴的戰俘傑克之間維繫脆弱的人性平衡。" },
+      { id: 3, holiday: "聖誕節", genre: "喜劇", year: 2003, era: "before", title: "愛是您·愛是我", info: "2003 ｜ 英國 ｜ 135 分鐘 ｜ 群像喜劇", why: "倫敦聖誕燈飾與十條交織的情感線，把親情、暗戀與婚姻裡的真實樣貌匯聚在平安夜，是每年十二月必重溫的暖心之作。", plot: "距離聖誕節還有五週，從新任英國首相到失意作家，十組人物在聖誕鐘聲敲響前各自鼓起勇氣說出心底的愛。" },
+      { id: 4, holiday: "聖誕節", genre: "劇情", year: 2015, era: "after", title: "因為愛你", info: "2015 ｜ 英國／美國 ｜ 118 分鐘 ｜ 年代愛情", why: "故事始於 1950 年代紐約百貨公司的聖誕玩具專櫃，復古大衣、雪夜公路旅行與克制深沉的情感，讓冬季聖誕氛圍格外動人。", plot: "年輕百貨店員特芮絲在聖誕節前夕邂逅優雅貴婦卡蘿，兩人從一雙遺落的手套展開一段跨越階級與時代束縛的深情羈絆。" },
+      { id: 5, holiday: "聖誕節", genre: "劇情", year: 2019, era: "after", title: "克勞斯：聖誕節的秘密", info: "2019 ｜ 西班牙 ｜ 96 分鐘 ｜ 奇幻動畫", why: "用充滿溫度的手繪光影重新詮釋聖誕老人的起源，告訴觀眾「一個真誠的善舉總能激發下一個善舉」，適合全家大小共賞。", plot: "被流放到極圈小島的懶散郵差賈斯珀，意外與隱居森林的老木匠克勞斯合作送玩具給孩子，逐漸融化了小鎮居民長年的敵意。" },
+      { id: 6, holiday: "聖誕節", genre: "動作懸疑", year: 1988, era: "before", title: "終極警探", info: "1988 ｜ 美國 ｜ 132 分鐘 ｜ 動作經典", why: "整部片發生在平安夜的洛杉磯摩天大樓聖誕派對上，被影迷公認為史上最熱血的「聖誕節動作片」代表。", plot: "紐約警探約翰麥克連在平安夜飛往洛杉磯探望妻子，卻碰上武裝劫匪佔領整棟大樓，他只能赤腳單槍匹馬展開救援。" },
+      { id: 7, holiday: "情人節", genre: "劇情", year: 1995, era: "before", title: "愛在黎明破曉時", info: "1995 ｜ 美國／奧地利 ｜ 101 分鐘 ｜ 浪漫對話", why: "沒有俗套誓言，只有兩個靈魂在維也納街頭徹夜長談的心動瞬間，最適合伴侶在情人節夜晚重溫初識的悸動。", plot: "美國青年傑西與法國女學生席琳在火車上偶然相遇，兩人決定在維也納共同度過短短十四小時直到天亮。" },
+      { id: 8, holiday: "情人節", genre: "劇情", year: 2004, era: "before", title: "王牌冤家", info: "2004 ｜ 美國 ｜ 108 分鐘 ｜ 奇幻愛情", why: "獻給所有在愛情裡經歷過磨合的人，提醒我們即使預見爭吵與心碎，曾經相愛的記憶依然值得再愛一次。", plot: "喬爾發現前女友刪除了關於他的記憶後也決定接受手術，卻在記憶倒帶消失的過程中拼命想在潛意識裡留住她。" },
+      { id: 9, holiday: "情人節", genre: "喜劇", year: 2001, era: "before", title: "艾蜜莉的異想世界", info: "2001 ｜ 法國 ｜ 122 分鐘 ｜ 奇想喜劇", why: "法式復古色彩與俏皮配樂充滿浪漫想像力，無論單身或有伴侶都能感受到生活裡微小的幸福與愛意。", plot: "內向的巴黎咖啡館女侍艾蜜莉喜歡暗中替周遭人製造驚喜，直到遇見收集證件照的男孩，才鼓起勇氣追尋自己的愛情。" },
+      { id: 10, holiday: "情人節", genre: "喜劇", year: 2020, era: "after", title: "棕櫚泉不思議", info: "2020 ｜ 美國 ｜ 90 分鐘 ｜ 科幻喜劇", why: "把時間迴圈設定放進沙漠婚禮派對，用輕鬆幽默的方式探討「既然明天會重置，你還願意為誰停下腳步」。", plot: "奈爾斯與伴娘莎拉在婚禮上意外受困於同一天的時間迴圈，兩人在無數次荒唐重來中逐漸對彼此產生真感情。" },
+      { id: 11, holiday: "情人節", genre: "劇情", year: 2016, era: "after", title: "樂來越愛你", info: "2016 ｜ 美國 ｜ 128 分鐘 ｜ 歌舞愛情", why: "洛杉磯星空下的雙人踢踏舞與絢麗色彩極具浪漫儀式感，同時致敬每一位為夢想與愛情全力以赴的人。", plot: "懷抱爵士鋼琴夢的賽巴斯汀與試鏡屢屢碰壁的女演員蜜亞在洛杉磯相遇，兩人在追夢路上相愛卻也面臨現實考驗。" },
+      { id: 12, holiday: "萬聖節", genre: "喜劇", year: 1993, era: "before", title: "聖誕夜驚魂", info: "1993 ｜ 美國 ｜ 76 分鐘 ｜ 奇幻動畫", why: "提姆波頓監製的定格動畫經典，將骷髏、南瓜與怪誕美學化為可愛童話，不血腥卻充滿濃厚萬聖夜氣氛。", plot: "萬聖鎮的南瓜王傑克厭倦了年復一年的嚇人工作，誤入聖誕鎮後決定綁架聖誕老人並親自接管聖誕節。" },
+      { id: 13, holiday: "萬聖節", genre: "動作懸疑", year: 1999, era: "before", title: "斷頭谷", info: "1999 ｜ 美國 ｜ 105 分鐘 ｜ 哥德懸疑", why: "濃霧森林、南瓜稻草人與無頭騎士傳說完美還原萬聖節經典恐怖美學，懸疑感十足。", plot: "崇尚科學辦案的紐約警探被派往偏遠小鎮斷頭谷，調查一連串與傳說中無頭騎士有關的離奇斬首命案。" },
+      { id: 14, holiday: "萬聖節", genre: "動作懸疑", year: 2019, era: "after", title: "鋒迴路轉", info: "2019 ｜ 美國 ｜ 130 分鐘 ｜ 推理懸疑", why: "秋末古堡大宅、毛衣壁爐與層層反轉的謀殺謎團，是萬聖夜與朋友邊吃零食邊猜兇手的最佳選擇。", plot: "犯罪小說家在八十五歲生日宴後離奇身亡，私家偵探白朗受匿名委託進駐豪宅揭開家族成員背後的謊言。" },
+      { id: 15, holiday: "萬聖節", genre: "動作懸疑", year: 2017, era: "after", title: "逃出絕命鎮", info: "2017 ｜ 美國 ｜ 104 分鐘 ｜ 驚悚懸疑", why: "節奏緊湊、伏筆精妙的現代心理驚悚代表作，適合喜歡在萬聖夜體驗燒腦與冷汗直流感的觀眾。", plot: "非裔攝影師克里斯隨白人女友回家見父母，卻發現這座莊園裡的賓客與僕人舉止越來越詭異。" },
+      { id: 16, holiday: "萬聖節", genre: "喜劇", year: 2014, era: "after", title: "吸血鬼家庭屍篇", info: "2014 ｜ 紐西蘭 ｜ 86 分鐘 ｜ 偽紀錄喜劇", why: "把傳統恐怖的吸血鬼與狼人拍成室友日常瑣事，笑點密集又荒誕，是萬聖派對零壓力的爆笑首選。", plot: "四位活了數百年的吸血鬼室友住在紐西蘭合租屋裡，每天為了誰沒洗血盤子與如何混進人類夜店而煩惱。" },
+      { id: 17, holiday: "農曆新年", genre: "劇情", year: 1994, era: "before", title: "飲食男女", info: "1994 ｜ 台灣 ｜ 124 分鐘 ｜ 家庭劇情", why: "開場十分鐘澎湃的辦桌做菜鏡頭最具年節氣息，餐桌上說不出口的家庭牽掛更是華人圍爐的真實寫照。", plot: "台北名廚老朱每週日為三個女兒準備豐盛晚餐，隨著女兒們面臨人生抉擇，這場家庭晚宴也迎來巨變。" },
+      { id: 18, holiday: "農曆新年", genre: "喜劇", year: 1992, era: "before", title: "家有囍事", info: "1992 ｜ 香港 ｜ 100 分鐘 ｜ 經典賀歲", why: "華語賀歲喜劇巔峰之作，誇張熱鬧的家族鬧劇與大團圓結局，最能炒熱過年客廳的歡笑氣氛。", plot: "常家三兄弟性格迥異，在經歷各自的感情危機與荒唐誤會後，終於在農曆新年齊心協力迎回幸福。" },
+      { id: 19, holiday: "農曆新年", genre: "動作懸疑", year: 2004, era: "before", title: "功夫", info: "2004 ｜ 香港 ｜ 99 分鐘 ｜ 動作喜劇", why: "結合武俠熱血與無厘頭喜劇，節奏明快且老少咸宜，是過年期間全家人一起看也不會冷場的經典娛樂片。", plot: "一心想加入斧頭幫的街頭混混阿星闖入臥虎藏龍的豬籠城寨，意外激發出體內潛藏的絕世武學天賦。" },
+      { id: 20, holiday: "農曆新年", genre: "喜劇", year: 2013, era: "after", title: "總舖師", info: "2013 ｜ 台灣 ｜ 145 分鐘 ｜ 美食喜劇", why: "充滿台灣人情味、古早味辦桌料理與熱血歌舞，看完整部片會讓人特別珍惜過年回家吃團圓飯的時光。", plot: "辦桌大師的女兒小婉原本不想繼承父業，卻在誤打誤撞下踏上尋找失傳古早味食譜與參加辦桌大賽的旅程。" },
+      { id: 21, holiday: "農曆新年", genre: "劇情", year: 2021, era: "after", title: "美國女孩", info: "2021 ｜ 台灣 ｜ 101 分鐘 ｜ 親情成長", why: "細膩刻劃母女與家庭成員在生活劇變下的摩擦與體諒，適合在歲末年初靜下心來感受家人的愛。", plot: "2003 年隨母親從洛杉磯搬回台北的少女莉莉，在適應新學校與家庭經濟壓力的過程中與母親產生激烈碰撞。" }
+    ];
+
+    const holidays = ["聖誕節", "情人節", "萬聖節", "農曆新年"];
+    const genres = ["全部類型", "喜劇", "劇情", "動作懸疑"];
+    let currentHolidayIdx = 0;
+    let currentGenre = "全部類型";
+
+    const holidayButtonsEl = document.getElementById("holidayButtons");
+    const genreButtonsEl = document.getElementById("genreButtons");
+    const movieResultsEl = document.getElementById("movieResults");
+
+    function renderControls() {
+      holidayButtonsEl.innerHTML = "";
+      holidays.forEach((h, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "pill-btn" + (idx === currentHolidayIdx ? " active" : "");
+        btn.textContent = h;
+        btn.onclick = () => { currentHolidayIdx = idx; renderAll(); };
+        holidayButtonsEl.appendChild(btn);
+      });
+
+      genreButtonsEl.innerHTML = "";
+      genres.forEach(g => {
+        const btn = document.createElement("button");
+        btn.className = "pill-btn" + (g === currentGenre ? " active" : "");
+        btn.textContent = g;
+        btn.onclick = () => { currentGenre = g; renderAll(); };
+        genreButtonsEl.appendChild(btn);
+      });
+    }
+
+    function renderMovies() {
+      const selectedHoliday = holidays[currentHolidayIdx];
+      const filtered = movies.filter(m =>
+        m.holiday === selectedHoliday &&
+        (currentGenre === "全部類型" || m.genre === currentGenre)
+      );
+
+      const before2010 = filtered.filter(m => m.era === "before");
+      const after2010 = filtered.filter(m => m.era === "after");
+
+      let html = `<p style="color:#fff; margin-bottom:0.5rem;">目前頻道：<strong>${selectedHoliday}</strong> ／ 類型：<strong>${currentGenre}</strong>（共 ${filtered.length} 部）</p>`;
+
+      if (before2010.length > 0) {
+        html += `<div class="era-header">ARCHIVE // 2010 年前經典電影</div><div class="movie-grid">`;
+        before2010.forEach(m => { html += createCardHTML(m); });
+        html += `</div>`;
+      }
+
+      if (after2010.length > 0) {
+        html += `<div class="era-header">MODERN // 2010 年後新作電影</div><div class="movie-grid">`;
+        after2010.forEach(m => { html += createCardHTML(m); });
+        html += `</div>`;
+      }
+
+      if (filtered.length === 0) {
+        html += `<div class="step-panel" style="margin-top:1.5rem;">此組合目前尚無片單，請切換上方其他電影類型或選擇「全部類型」。</div>`;
+      }
+
+      movieResultsEl.innerHTML = html;
+    }
+
+    function createCardHTML(m) {
+      return `
+        <article class="movie-card">
+          <div>
+            <span class="card-meta-tag">${m.year} ｜ ${m.genre}</span>
+            <h3 class="card-title">${m.title}</h3>
+            <p class="card-sub">${m.info}</p>
+          </div>
+          <button class="read-more-btn" onclick="openDetail(${m.id})">閱讀更多</button>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      renderControls();
+      renderMovies();
+    }
+
+    document.getElementById("prevHoliday").onclick = () => {
+      currentHolidayIdx = (currentHolidayIdx - 1 + holidays.length) % holidays.length;
+      renderAll();
+    };
+    document.getElementById("nextHoliday").onclick = () => {
+      currentHolidayIdx = (currentHolidayIdx + 1) % holidays.length;
+      renderAll();
+    };
+
+    const detailOverlay = document.getElementById("detailOverlay");
+    function openDetail(id) {
+      const m = movies.find(item => item.id === id);
+      if (!m) return;
+      document.getElementById("dTag").textContent = `${m.holiday} // ${m.era === "before" ? "2010 年前經典" : "2010 年後新作"}`;
+      document.getElementById("dTitle").textContent = m.title;
+      document.getElementById("dMeta").textContent = m.info;
+      document.getElementById("dWhy").textContent = m.why;
+      document.getElementById("dPlot").textContent = m.plot;
+      detailOverlay.classList.add("active");
+      detailOverlay.scrollTop = 0;
+    }
+    document.getElementById("closeDetailBtn").onclick = () => {
+      detailOverlay.classList.remove("active");
+    };
+
+    document.querySelectorAll(".acc-btn").forEach(btn => {
+      btn.onclick = () => {
+        btn.parentElement.classList.toggle("open");
+      };
+    });
+
+    document.getElementById("wishForm").onsubmit = (e) => {
+      e.preventDefault();
+      let valid = true;
+      const name = document.getElementById("fName").value.trim();
+      const email = document.getElementById("fEmail").value.trim();
+      const msg = document.getElementById("fMsg").value.trim();
+
+      document.getElementById("eName").style.display = name ? "none" : "block";
+      if (!name) valid = false;
+
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      document.getElementById("eEmail").style.display = emailOk ? "none" : "block";
+      if (!emailOk) valid = false;
+
+      document.getElementById("eMsg").style.display = msg.length >= 5 ? "none" : "block";
+      if (msg.length < 5) valid = false;
+      document.getElementById("okBox").style.display = valid ? "block" : "none";
+      if (valid) e.target.reset();
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
