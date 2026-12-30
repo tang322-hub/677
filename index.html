@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRT HOLIDAY TUNER｜節氣點陣放映室</title>
+  <!-- 引入繁體中文與西文復古點陣像素字體 -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    /* =========================================
+       1. 復古黑白點陣視覺系統 (CSS Variables)
+       ========================================= */
+    :root {
+      --bg-dark: #141416;
+      --bg-card: #1d1d21;
+      --bg-elevated: #26262c;
+      --text-main: #f4f4f0;
+      --text-muted: #a6a69e;
+      --accent-white: #ffffff;
+      --accent-blue: #1e40af;       /* 修正後的深藍強調色 */
+      --accent-blue-light: #3b82f6;
+      --accent-red: #ef4444;
+      --border-pixel: #f4f4f0;
+      --border-subtle: rgba(244, 244, 240, 0.22);
+      --font-pixel: 'DotGothic16', 'Silkscreen', monospace, sans-serif;
+      --font-en-pixel: 'Silkscreen', 'DotGothic16', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-pixel);
+      line-height: 1.75; /* 加寬點陣字預設行高，避免上下字元貼合 */
+      letter-spacing: 0.04em;
+      overflow-x: hidden;
+      -webkit-font-smoothing: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 頂部黑白像素棋盤格邊框 */
+    .pixel-checkerboard {
+      height: 14px;
+      width: 100%;
+      background-image: 
+        linear-gradient(45deg, #f4f4f0 25%, transparent 25%), 
+        linear-gradient(-45deg, #f4f4f0 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #f4f4f0 75%), 
+        linear-gradient(-45deg, transparent 75%, #f4f4f0 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+      border-bottom: 2px solid var(--border-pixel);
+    }
+
+    /* =========================================
+       2. 固定導覽列 (Fixed Navbar)
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(20, 20, 22, 0.95);
+      border-bottom: 2px solid var(--border-pixel);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-en-pixel);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: var(--accent-white);
+      color: var(--bg-dark);
+      padding: 0.25rem 0.65rem;
+      line-height: 1.4;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding: 0.25rem 0.5rem;
+      line-height: 1.5;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-white);
+      color: var(--bg-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-dark);
+      border: 2px solid var(--border-pixel);
+      color: var(--text-main);
+      padding: 0.35rem 0.65rem;
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       3. 區塊 1：滿版點陣化 CRT 電視主視覺
+       ========================================= */
+    .tv-hero-wrapper {
+      width: 100%;
+      padding: 1.5rem 1rem 2.5rem;
+      background: #0d0d0f;
+      border-bottom: 2px solid var(--border-pixel);
+    }
+
+    /* 滿版點陣化電視外殼 (Dithered Halftone Bezel) */
+    .crt-tv-casing {
+      max-width: 1240px;
+      margin: 0 auto;
+      background-color: #232327;
+      background-image: radial-gradient(#42424a 1.5px, transparent 1.5px), radial-gradient(#161618 1.5px, #232327 1.5px);
+      background-size: 6px 6px;
+      background-position: 0 0, 3px 3px;
+      border: 4px solid var(--border-pixel);
+      box-shadow: 8px 8px 0px #000000;
+      padding: clamp(1rem, 3vw, 2.2rem);
+      position: relative;
+    }
+
+    /* 電視螢幕內框（含動態雜訊與掃描線） */
+    .crt-screen {
+      position: relative;
+      background: #101013;
+      border: 4px solid #050505;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.95), 0 0 0 2px #52525b;
+      padding: clamp(2rem, 5vw, 4.2rem) clamp(1.2rem, 4vw, 3rem);
+      text-align: center;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 動態雪花雜訊層 (CRT Static Noise Animation) */
+    .crt-noise {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
+      animation: staticNoise 0.25s steps(4) infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 橫向掃描線層 (Scanlines) */
+    .crt-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.45) 3px,
+        rgba(0, 0, 0, 0.45) 4px
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes staticNoise {
+      0%   { transform: translate(0, 0); }
+      25%  { transform: translate(-4%, 3%); }
+      50%  { transform: translate(3%, -4%); }
+      75%  { transform: translate(-2%, -2%); }
+      100% { transform: translate(4%, 2%); }
+    }
+
+    /* 電視螢幕內文字內容 (置於雜訊上方確保清晰度) */
+    .crt-screen-content {
+      position: relative;
+      z-index: 3;
+      max-width: 760px;
+    }
+
+    .tv-channel-tag {
+      display: inline-block;
+      font-family: var(--font-en-pixel);
+      font-size: 0.85rem;
+      background: var(--accent-white);
+      color: #000;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .crt-screen h1 {
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      line-height: 1.45;
+      margin-bottom: 1.1rem;
+      color: var(--accent-white);
+      text-shadow: 3px 3px 0px #000, -1px -1px 0px rgba(255,255,255,0.25);
+    }
+
+    .crt-screen p {
+      font-size: clamp(0.92rem, 2vw, 1.08rem);
+      color: #d4d4d0;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      background: rgba(16, 16, 19, 0.78);
+      padding: 0.75rem 1rem;
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+    }
+
+    /* 電視機下方實體旋鈕與點陣散熱孔裝飾列 */
+    .tv-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 2px solid #3f3f46;
+      font-family: var(--font-en-pixel);
+      font-size: 0.78rem;
+      color: #a1a1aa;
+    }
+
+    .tv-dials {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .tv-dial {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #18181b;
+      border: 2px solid var(--border-pixel);
+      position: relative;
+    }
+
+    .tv-dial::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: var(--border-pixel);
+      transform: translateX(-50%);
+    }
+
+    /* =========================================
+       通用區塊設定
+       ========================================= */
+    section {
+      padding: 4.5rem 1.25rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+      border-left: 4px solid var(--border-pixel);
+      padding-left: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      line-height: 1.5;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    /* =========================================
+       4. 區塊 2：策展理念 (Theme Concept)
+       ========================================= */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .concept-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      padding: 1.5rem;
+    }
+
+    .concept-card h3 {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 0.65rem;
+      color: var(--accent-white);
+    }
+
+    .concept-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       5. 區塊 3：兩段式互動片單推薦器 (核心互動)
+       ========================================= */
+    .tuner-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--border-pixel);
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 6px 6px 0px #000;
+    }
+
+    .step-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .step-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-label {
+      display: inline-block;
+      font-family: var(--font-en-pixel);
+      font-size: 0.82rem;
+      background: var(--accent-white);
+      color: #000;
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    /* 左右方向鍵切換節日列 */
+    .holiday-selector-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .arrow-btn {
+      background: var(--bg-dark);
+      color: var(--accent-white);
+      border: 2px solid var(--border-pixel);
